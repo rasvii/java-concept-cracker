@@ -3,7 +3,25 @@ package src.main.multithreading.revision;
 public class Revision {
 
     public static void main(String[] args) {
-        Thread t1 = new Thread(new RunnableThread());
+
+        Counter counter = new Counter();
+        Thread t1 = new Thread(counter);
+        Thread t2 = new Thread(counter);
+
+        t1.start();
+        t2.start();
+
+        try {
+            t1.join();
+            t2.join();
+        }
+        catch (InterruptedException ex) {
+
+        }
+
+        System.out.println(counter.getCount());
+
+        /*Thread t1 = new Thread(new RunnableThread());
         t1.start();
 
         Thread t2 = new Thread(new Runnable() {
@@ -13,7 +31,7 @@ public class Revision {
             }
         });
 
-        t2.start();
+        t2.start();*/
     }
 }
 
