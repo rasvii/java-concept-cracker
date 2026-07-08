@@ -23,6 +23,7 @@ public class BankAccount {
                         System.out.println(Thread.currentThread().getName() + " completed withdrawal");
                     }
                     catch (InterruptedException ignored) {
+                        Thread.currentThread().interrupt();
                     }
                     finally {
                         lock.unlock();
@@ -37,10 +38,34 @@ public class BankAccount {
                 System.out.println(Thread.currentThread().getName() + " could not acquire lock.");
             }
         } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
             throw new RuntimeException(e);
         }
     }
 
+
+    public void outerMethod() {
+        lock.lock();
+
+        try {
+            System.out.println("outer method");
+            innerMethod();
+        }
+        finally {
+            lock.unlock();
+        }
+    }
+
+    public void innerMethod(){
+        lock.lock();
+
+        try{
+            System.out.println("inner method");
+        }
+        finally {
+            lock.unlock();
+        }
+    }
     /*public void withdraw(int amount){
         System.out.println(Thread.currentThread().getName() + " attempting to withdraw");
         if(balance >= amount){

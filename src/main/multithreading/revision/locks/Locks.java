@@ -8,8 +8,14 @@ public class Locks {
         Runnable task = new Runnable() {
             @Override
             public void run() {
-                account.withdraw(50);
+//                account.withdraw(50);
+                account.outerMethod();
             }
+        };
+
+        //lambda expression
+        Runnable lambda = () -> {
+            account.withdraw(50);
         };
 
         Thread t1 = new Thread(task, "Thread 1");
